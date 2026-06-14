@@ -33,6 +33,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import org.joml.Matrix3f;
+import org.joml.Quaternionf;
 
 @OnlyIn(Dist.CLIENT)
 public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBannerBlockEntity> {
@@ -98,6 +100,7 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         float oldFlagY = this.flag.y;
         float oldFlagXScale = this.flag.xScale;
         float oldFlagYScale = this.flag.yScale;
+        float oldFlagZScale = this.flag.zScale;
         float oldPoleY = this.pole.y;
         float oldPoleX = this.pole.x;
         float oldPoleYScale = this.pole.yScale;
@@ -110,8 +113,8 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
             float offset = mergeData.localDirectionSign * (mergeData.length - 1) * 12.0F;
             this.flag.x = offset;
             this.flag.y = -32.0F;
-            this.flag.xScale = mergeScale;
-            this.flag.yScale = mergeScale;
+            this.flag.xScale = 1.0F;
+            this.flag.yScale = 1.0F;
             this.flag.zScale = 1.0F;
             this.bar.x = offset;
             this.bar.xScale = mergeScale;
@@ -133,19 +136,70 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
             BlockPos blockPos = banner.getBlockPos();
             float wave = ((float)Math.floorMod((long)(blockPos.getX() * 7 + blockPos.getY() * 9 + blockPos.getZ() * 13) + gameTime, 100L) + partialTick) / 100.0F;
             this.flag.xRot = (-0.0125F + 0.01F * Mth.cos(((float)Math.PI * 2F) * wave)) * (float)Math.PI;
-            renderPatterns(poseStack, bufferSource, packedLight, packedOverlay, this.flag, ModelBakery.BANNER_BASE, true, list);
+            renderScaledPatterns(poseStack, bufferSource, packedLight, packedOverlay, this.flag, ModelBakery.BANNER_BASE, true, list, mergeScale);
             poseStack.popPose();
         } finally {
             this.flag.x = oldFlagX;
             this.flag.y = oldFlagY;
             this.flag.xScale = oldFlagXScale;
             this.flag.yScale = oldFlagYScale;
+            this.flag.zScale = oldFlagZScale;
             this.pole.x = oldPoleX;
             this.pole.y = oldPoleY;
             this.pole.yScale = oldPoleYScale;
             this.bar.x = oldBarX;
             this.bar.y = oldBarY;
             this.bar.xScale = oldBarXScale;
+            poseStack.popPose();
+        }
+    }
+
+    private static void renderScaledPatterns(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay, ModelPart modelPart, Material material, boolean banner, List<Pair<Holder<BannerPattern>, DyeColor>> patterns, float scale) {
+        if (scale == 1.0F) {
+            renderPatterns(poseStack, bufferSource, packedLight, packedOverlay, modelPart, material, banner, patterns);
+            return;
+        }
+
+        float oldX = modelPart.x;
+        float oldY = modelPart.y;
+        float oldZ = modelPart.z;
+        float oldXRot = modelPart.xRot;
+        float oldYRot = modelPart.yRot;
+        float oldZRot = modelPart.zRot;
+        float oldXScale = modelPart.xScale;
+        float oldYScale = modelPart.yScale;
+        float oldZScale = modelPart.zScale;
+        poseStack.pushPose();
+        try {
+            poseStack.translate(modelPart.x / 16.0F, modelPart.y / 16.0F, modelPart.z / 16.0F);
+            if (modelPart.xRot != 0.0F || modelPart.yRot != 0.0F || modelPart.zRot != 0.0F) {
+                poseStack.mulPose(new Quaternionf().rotationZYX(modelPart.zRot, modelPart.yRot, modelPart.xRot));
+            }
+
+            Matrix3f stableNormal = new Matrix3f(poseStack.last().normal());
+            poseStack.scale(scale, scale, 1.0F);
+            poseStack.last().normal().set(stableNormal);
+
+            modelPart.x = 0.0F;
+            modelPart.y = 0.0F;
+            modelPart.z = 0.0F;
+            modelPart.xRot = 0.0F;
+            modelPart.yRot = 0.0F;
+            modelPart.zRot = 0.0F;
+            modelPart.xScale = 1.0F;
+            modelPart.yScale = 1.0F;
+            modelPart.zScale = 1.0F;
+            renderPatterns(poseStack, bufferSource, packedLight, packedOverlay, modelPart, material, banner, patterns);
+        } finally {
+            modelPart.x = oldX;
+            modelPart.y = oldY;
+            modelPart.z = oldZ;
+            modelPart.xRot = oldXRot;
+            modelPart.yRot = oldYRot;
+            modelPart.zRot = oldZRot;
+            modelPart.xScale = oldXScale;
+            modelPart.yScale = oldYScale;
+            modelPart.zScale = oldZScale;
             poseStack.popPose();
         }
     }
