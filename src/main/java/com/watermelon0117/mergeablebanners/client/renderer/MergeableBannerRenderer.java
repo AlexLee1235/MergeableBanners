@@ -95,18 +95,34 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         }
 
         float oldFlagX = this.flag.x;
+        float oldFlagY = this.flag.y;
         float oldFlagXScale = this.flag.xScale;
         float oldFlagYScale = this.flag.yScale;
+        float oldPoleY = this.pole.y;
+        float oldPoleX = this.pole.x;
+        float oldPoleYScale = this.pole.yScale;
         float oldBarX = this.bar.x;
+        float oldBarY = this.bar.y;
         float oldBarXScale = this.bar.xScale;
         try {
             float mergeScale = mergeData.length;
-            float offset = mergeData.localDirectionSign * (mergeData.length - 1) * 10.0F;
+            boolean standing = banner.getBlockState().getBlock() instanceof MergeableBannerBlock;
+            float offset = mergeData.localDirectionSign * (mergeData.length - 1) * 8.0F;
             this.flag.x = offset;
+            this.flag.y = -32.0F;
             this.flag.xScale = mergeScale;
             this.flag.yScale = mergeScale;
             this.bar.x = offset;
             this.bar.xScale = mergeScale;
+            if (standing) {
+                float heightGrowth = BANNER_HEIGHT * (mergeScale - 1.0F);
+                float poleScale = (42.0F + heightGrowth) / 42.0F;
+                this.flag.y = -32.0F - heightGrowth;
+                this.bar.y = -heightGrowth;
+                this.pole.x = offset;
+                this.pole.y = 12.0F * (1.0F - poleScale);
+                this.pole.yScale = poleScale;
+            }
 
             poseStack.pushPose();
             poseStack.scale(0.6666667F, -0.6666667F, -0.6666667F);
@@ -116,14 +132,18 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
             BlockPos blockPos = banner.getBlockPos();
             float wave = ((float)Math.floorMod((long)(blockPos.getX() * 7 + blockPos.getY() * 9 + blockPos.getZ() * 13) + gameTime, 100L) + partialTick) / 100.0F;
             this.flag.xRot = (-0.0125F + 0.01F * Mth.cos(((float)Math.PI * 2F) * wave)) * (float)Math.PI;
-            this.flag.y = -32.0F;
             renderPatterns(poseStack, bufferSource, packedLight, packedOverlay, this.flag, ModelBakery.BANNER_BASE, true, list);
             poseStack.popPose();
         } finally {
             this.flag.x = oldFlagX;
+            this.flag.y = oldFlagY;
             this.flag.xScale = oldFlagXScale;
             this.flag.yScale = oldFlagYScale;
+            this.pole.x = oldPoleX;
+            this.pole.y = oldPoleY;
+            this.pole.yScale = oldPoleYScale;
             this.bar.x = oldBarX;
+            this.bar.y = oldBarY;
             this.bar.xScale = oldBarXScale;
             poseStack.popPose();
         }
