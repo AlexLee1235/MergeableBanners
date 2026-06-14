@@ -4,6 +4,7 @@ import com.watermelon0117.mergeablebanners.block.entity.MergeableBannerBlockEnti
 import com.watermelon0117.mergeablebanners.init.BlockEntityInit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -58,7 +58,7 @@ public class MergeableBannerBlock extends AbstractBannerBlock {
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).isSolid();
+        return level.getBlockState(pos.below()).getMaterial().isSolid();
     }
 
     @Override
@@ -68,7 +68,7 @@ public class MergeableBannerBlock extends AbstractBannerBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(ROTATION, RotationSegment.convertToSegment(context.getRotation() + 180.0F));
+        return this.defaultBlockState().setValue(ROTATION, degreesToSegment(context.getRotation() + 180.0F));
     }
 
     @Override
@@ -89,5 +89,9 @@ public class MergeableBannerBlock extends AbstractBannerBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(ROTATION);
+    }
+
+    private static int degreesToSegment(float degrees) {
+        return Mth.floor((double)(degrees * 16.0F / 360.0F) + 0.5D) & 15;
     }
 }

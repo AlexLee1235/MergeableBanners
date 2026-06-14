@@ -1,1 +1,1 @@
-mergeablebanners,com.watermelon0117.mergeablebanners,MergeableBanners,forge-1.20.1-47.4.10
+mergeablebanners,com.watermelon0117.mergeablebanners,MergeableBanners,forge-1.19.2-43.2.21

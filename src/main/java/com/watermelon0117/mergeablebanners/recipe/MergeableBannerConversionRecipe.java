@@ -4,7 +4,6 @@ import com.watermelon0117.mergeablebanners.block.MergeableBannerBlock;
 import com.watermelon0117.mergeablebanners.init.BlockEntityInit;
 import com.watermelon0117.mergeablebanners.init.BlockInit;
 import com.watermelon0117.mergeablebanners.init.RecipeInit;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
@@ -13,7 +12,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -22,8 +20,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class MergeableBannerConversionRecipe extends CustomRecipe {
-    public MergeableBannerConversionRecipe(ResourceLocation id, CraftingBookCategory category) {
-        super(id, category);
+    public MergeableBannerConversionRecipe(ResourceLocation id) {
+        super(id);
     }
 
     @Override
@@ -46,7 +44,7 @@ public class MergeableBannerConversionRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingContainer container, RegistryAccess registryAccess) {
+    public ItemStack assemble(CraftingContainer container) {
         for (int i = 0; i < container.getContainerSize(); ++i) {
             ItemStack stack = container.getItem(i);
             if (isConvertibleBanner(stack)) {

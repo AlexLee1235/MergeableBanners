@@ -1,6 +1,7 @@
 package com.watermelon0117.mergeablebanners.init;
 
 import com.watermelon0117.mergeablebanners.MergeableBanners;
+import com.watermelon0117.mergeablebanners.base.FluidRegistryContainer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;

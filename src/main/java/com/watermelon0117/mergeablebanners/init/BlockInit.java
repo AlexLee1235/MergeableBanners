@@ -111,7 +111,7 @@ public class BlockInit {
 
     private static RegistryObject<Item> registerBannerItem(String colorName, DyeColor color, Supplier<? extends Block> standingBlock, Supplier<? extends Block> wallBlock) {
         RegistryObject<Item> item = BLOCK_ITEMS.register(colorName + "_mergeable_banner",
-                () -> new BannerItem(standingBlock.get(), wallBlock.get(), new Item.Properties().stacksTo(16)));
+                () -> new BannerItem(standingBlock.get(), wallBlock.get(), new Item.Properties().tab(MergeableBanners.TAB).stacksTo(16)));
         BANNER_ITEMS.put(color, item);
         return item;
     }

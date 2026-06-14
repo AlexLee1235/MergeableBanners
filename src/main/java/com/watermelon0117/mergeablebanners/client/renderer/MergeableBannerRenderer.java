@@ -3,7 +3,8 @@ package com.watermelon0117.mergeablebanners.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.datafixers.util.Pair;
-import com.mojang.math.Axis;
+import com.mojang.math.Matrix3f;
+import com.mojang.math.Vector3f;
 import com.watermelon0117.mergeablebanners.block.MergeableBannerBlock;
 import com.watermelon0117.mergeablebanners.block.MergeableWallBannerBlock;
 import com.watermelon0117.mergeablebanners.block.entity.MergeableBannerBlockEntity;
@@ -30,11 +31,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import org.joml.Matrix3f;
-import org.joml.Quaternionf;
 
 @OnlyIn(Dist.CLIENT)
 public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBannerBlockEntity> {
@@ -84,13 +82,13 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
             BlockState blockState = banner.getBlockState();
             if (blockState.getBlock() instanceof MergeableBannerBlock) {
                 poseStack.translate(0.5F, 0.5F, 0.5F);
-                float degrees = -RotationSegment.convertToDegrees(blockState.getValue(MergeableBannerBlock.ROTATION));
-                poseStack.mulPose(Axis.YP.rotationDegrees(degrees));
+                float degrees = -segmentToDegrees(blockState.getValue(MergeableBannerBlock.ROTATION));
+                poseStack.mulPose(Vector3f.YP.rotationDegrees(degrees));
                 this.pole.visible = true;
             } else {
                 poseStack.translate(0.5F, -0.16666667F, 0.5F);
                 float degrees = -blockState.getValue(MergeableWallBannerBlock.FACING).toYRot();
-                poseStack.mulPose(Axis.YP.rotationDegrees(degrees));
+                poseStack.mulPose(Vector3f.YP.rotationDegrees(degrees));
                 poseStack.translate(0.0F, -0.3125F, -0.4375F);
                 this.pole.visible = false;
             }
@@ -172,13 +170,19 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         poseStack.pushPose();
         try {
             poseStack.translate(modelPart.x / 16.0F, modelPart.y / 16.0F, modelPart.z / 16.0F);
-            if (modelPart.xRot != 0.0F || modelPart.yRot != 0.0F || modelPart.zRot != 0.0F) {
-                poseStack.mulPose(new Quaternionf().rotationZYX(modelPart.zRot, modelPart.yRot, modelPart.xRot));
+            if (modelPart.zRot != 0.0F) {
+                poseStack.mulPose(Vector3f.ZP.rotation(modelPart.zRot));
+            }
+            if (modelPart.yRot != 0.0F) {
+                poseStack.mulPose(Vector3f.YP.rotation(modelPart.yRot));
+            }
+            if (modelPart.xRot != 0.0F) {
+                poseStack.mulPose(Vector3f.XP.rotation(modelPart.xRot));
             }
 
             Matrix3f stableNormal = new Matrix3f(poseStack.last().normal());
             poseStack.scale(scale, scale, 1.0F);
-            poseStack.last().normal().set(stableNormal);
+            poseStack.last().normal().load(stableNormal);
 
             modelPart.x = 0.0F;
             modelPart.y = 0.0F;
@@ -304,7 +308,7 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
     private static LocalAxis getLocalAxis(BlockState state) {
         float degrees;
         if (state.getBlock() instanceof MergeableBannerBlock) {
-            degrees = -RotationSegment.convertToDegrees(state.getValue(MergeableBannerBlock.ROTATION));
+            degrees = -segmentToDegrees(state.getValue(MergeableBannerBlock.ROTATION));
         } else {
             degrees = -state.getValue(MergeableWallBannerBlock.FACING).toYRot();
         }
@@ -334,6 +338,10 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         private static MergeData single(BlockPos pos) {
             return new MergeData(pos, 1, 1);
         }
+    }
+
+    private static float segmentToDegrees(int segment) {
+        return (float)segment * 360.0F / 16.0F;
     }
 
     private static class LocalAxis {
