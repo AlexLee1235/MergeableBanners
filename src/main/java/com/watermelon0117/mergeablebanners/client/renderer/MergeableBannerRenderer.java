@@ -96,15 +96,17 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
 
         float oldFlagX = this.flag.x;
         float oldFlagXScale = this.flag.xScale;
+        float oldFlagYScale = this.flag.yScale;
         float oldBarX = this.bar.x;
         float oldBarXScale = this.bar.xScale;
         try {
-            float widthScale = mergeData.length;
+            float mergeScale = mergeData.length;
             float offset = mergeData.localDirectionSign * (mergeData.length - 1) * 10.0F;
             this.flag.x = offset;
-            this.flag.xScale = widthScale;
+            this.flag.xScale = mergeScale;
+            this.flag.yScale = mergeScale;
             this.bar.x = offset;
-            this.bar.xScale = widthScale;
+            this.bar.xScale = mergeScale;
 
             poseStack.pushPose();
             poseStack.scale(0.6666667F, -0.6666667F, -0.6666667F);
@@ -120,6 +122,7 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         } finally {
             this.flag.x = oldFlagX;
             this.flag.xScale = oldFlagXScale;
+            this.flag.yScale = oldFlagYScale;
             this.bar.x = oldBarX;
             this.bar.xScale = oldBarXScale;
             poseStack.popPose();
@@ -168,7 +171,7 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
 
         Direction.Axis axis = hasX ? Direction.Axis.X : Direction.Axis.Z;
         LocalAxis localAxis = getLocalAxis(state);
-        if (localAxis.axis != axis) {
+        if (localAxis.axis != axis || !canMergeInDirection(state, localAxis)) {
             return MergeData.single(pos);
         }
 
@@ -182,6 +185,10 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         }
 
         return new MergeData(root, length, localAxis.sign);
+    }
+
+    private static boolean canMergeInDirection(BlockState state, LocalAxis localAxis) {
+        return !(state.getBlock() instanceof MergeableBannerBlock) || localAxis.cardinal;
     }
 
     private static BlockPos walk(Level level, BlockPos start, Direction direction, BlockState state, MergeableBannerBlockEntity banner) {
@@ -230,11 +237,12 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         double radians = Math.toRadians(degrees);
         double x = Math.cos(radians);
         double z = -Math.sin(radians);
+        boolean cardinal = Math.abs(x) > 0.999D || Math.abs(z) > 0.999D;
         if (Math.abs(x) >= Math.abs(z)) {
-            return new LocalAxis(Direction.Axis.X, x >= 0.0D ? 1 : -1);
+            return new LocalAxis(Direction.Axis.X, x >= 0.0D ? 1 : -1, cardinal);
         }
 
-        return new LocalAxis(Direction.Axis.Z, z >= 0.0D ? 1 : -1);
+        return new LocalAxis(Direction.Axis.Z, z >= 0.0D ? 1 : -1, cardinal);
     }
 
     private static class MergeData {
@@ -256,10 +264,12 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
     private static class LocalAxis {
         private final Direction.Axis axis;
         private final int sign;
+        private final boolean cardinal;
 
-        private LocalAxis(Direction.Axis axis, int sign) {
+        private LocalAxis(Direction.Axis axis, int sign, boolean cardinal) {
             this.axis = axis;
             this.sign = sign;
+            this.cardinal = cardinal;
         }
     }
 }
