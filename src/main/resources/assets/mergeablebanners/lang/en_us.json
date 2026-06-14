@@ -1,3 +1,19 @@
 {
-	"itemGroup.mergeablebanners": "Mergeable Banners"
+	"itemGroup.mergeablebanners": "Mergeable Banners",
+	"block.mergeablebanners.white_mergeable_banner": "White Mergeable Banner",
+	"block.mergeablebanners.orange_mergeable_banner": "Orange Mergeable Banner",
+	"block.mergeablebanners.magenta_mergeable_banner": "Magenta Mergeable Banner",
+	"block.mergeablebanners.light_blue_mergeable_banner": "Light Blue Mergeable Banner",
+	"block.mergeablebanners.yellow_mergeable_banner": "Yellow Mergeable Banner",
+	"block.mergeablebanners.lime_mergeable_banner": "Lime Mergeable Banner",
+	"block.mergeablebanners.pink_mergeable_banner": "Pink Mergeable Banner",
+	"block.mergeablebanners.gray_mergeable_banner": "Gray Mergeable Banner",
+	"block.mergeablebanners.light_gray_mergeable_banner": "Light Gray Mergeable Banner",
+	"block.mergeablebanners.cyan_mergeable_banner": "Cyan Mergeable Banner",
+	"block.mergeablebanners.purple_mergeable_banner": "Purple Mergeable Banner",
+	"block.mergeablebanners.blue_mergeable_banner": "Blue Mergeable Banner",
+	"block.mergeablebanners.brown_mergeable_banner": "Brown Mergeable Banner",
+	"block.mergeablebanners.green_mergeable_banner": "Green Mergeable Banner",
+	"block.mergeablebanners.red_mergeable_banner": "Red Mergeable Banner",
+	"block.mergeablebanners.black_mergeable_banner": "Black Mergeable Banner"
 }

@@ -1,0 +1,20 @@
+{
+  "values": [
+    "mergeablebanners:white_mergeable_banner",
+    "mergeablebanners:orange_mergeable_banner",
+    "mergeablebanners:magenta_mergeable_banner",
+    "mergeablebanners:light_blue_mergeable_banner",
+    "mergeablebanners:yellow_mergeable_banner",
+    "mergeablebanners:lime_mergeable_banner",
+    "mergeablebanners:pink_mergeable_banner",
+    "mergeablebanners:gray_mergeable_banner",
+    "mergeablebanners:light_gray_mergeable_banner",
+    "mergeablebanners:cyan_mergeable_banner",
+    "mergeablebanners:purple_mergeable_banner",
+    "mergeablebanners:blue_mergeable_banner",
+    "mergeablebanners:brown_mergeable_banner",
+    "mergeablebanners:green_mergeable_banner",
+    "mergeablebanners:red_mergeable_banner",
+    "mergeablebanners:black_mergeable_banner"
+  ]
+}

@@ -14,8 +14,9 @@ public class CreativeModeTabInit {
     public static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_MODE_TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MergeableBanners.MODID))
-                    .icon(() -> Items.CRAFTING_TABLE.getDefaultInstance())
+                    .icon(() -> BlockInit.WHITE_MERGEABLE_BANNER_ITEM.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
+                        BlockInit.getBannerItems().forEach((item) -> output.accept(item.get()));
                     })
                     .build());
 }

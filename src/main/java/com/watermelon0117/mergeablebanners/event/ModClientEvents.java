@@ -1,6 +1,7 @@
 package com.watermelon0117.mergeablebanners.event;
 
 import com.watermelon0117.mergeablebanners.MergeableBanners;
+import com.watermelon0117.mergeablebanners.client.renderer.MergeableBannerRenderer;
 import com.watermelon0117.mergeablebanners.init.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
@@ -27,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 public class ModClientEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event){
-/*PROGRAM INSERT POINT*/
+        event.registerBlockEntityRenderer(BlockEntityInit.MERGEABLE_BANNER.get(), MergeableBannerRenderer::new);
     }
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event){
