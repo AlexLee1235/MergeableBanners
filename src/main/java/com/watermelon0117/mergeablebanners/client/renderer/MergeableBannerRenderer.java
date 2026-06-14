@@ -98,7 +98,6 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
         float oldFlagY = this.flag.y;
         float oldFlagXScale = this.flag.xScale;
         float oldFlagYScale = this.flag.yScale;
-        float oldFlagZScale = this.flag.zScale;
         float oldPoleY = this.pole.y;
         float oldPoleX = this.pole.x;
         float oldPoleYScale = this.pole.yScale;
@@ -113,7 +112,7 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
             this.flag.y = -32.0F;
             this.flag.xScale = mergeScale;
             this.flag.yScale = mergeScale;
-            this.flag.zScale = mergeScale;
+            this.flag.zScale = 1.0F;
             this.bar.x = offset;
             this.bar.xScale = mergeScale;
             if (standing) {
@@ -141,7 +140,6 @@ public class MergeableBannerRenderer implements BlockEntityRenderer<MergeableBan
             this.flag.y = oldFlagY;
             this.flag.xScale = oldFlagXScale;
             this.flag.yScale = oldFlagYScale;
-            this.flag.zScale = oldFlagZScale;
             this.pole.x = oldPoleX;
             this.pole.y = oldPoleY;
             this.pole.yScale = oldPoleYScale;
